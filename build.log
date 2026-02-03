@@ -1,0 +1,25 @@
+
+> BS@0.1.0 build
+> next build --webpack
+
+node:internal/modules/cjs/loader:532
+      throw err;
+      ^
+
+Error: Cannot find module '/home/dev/Projects/kairos/node_modules/next/dist/compiled/commander/index.js'. Please verify that the package.json has a valid "main" entry
+    at tryPackage (node:internal/modules/cjs/loader:524:19)
+    at Module._findPath (node:internal/modules/cjs/loader:792:18)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1432:27)
+    at /home/dev/Projects/kairos/node_modules/next/dist/server/require-hook.js:57:36
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1058:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1063:22)
+    at Module._load (node:internal/modules/cjs/loader:1233:25)
+    at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1547:12) {
+  code: 'MODULE_NOT_FOUND',
+  path: '/home/dev/Projects/kairos/node_modules/next/dist/compiled/commander/package.json',
+  requestPath: 'next/dist/compiled/commander'
+}
+
+Node.js v25.5.0

@@ -15,7 +15,7 @@ const withPWA = withPWAInit({
 });
 
 const nextConfig: NextConfig = {
-  /* Tus opciones de configuración previas irían aquí */
+  serverExternalPackages: ["ccxt"],
 };
 
 export default withPWA(nextConfig);

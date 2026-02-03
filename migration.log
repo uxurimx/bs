@@ -1,0 +1,36 @@
+[dotenv@17.2.3] injecting env (13) from .env -- tip: 🗂️ backup and recover secrets: https://dotenvx.com/ops
+⏳ Running migrations...
+❌ Migration failed
+DrizzleQueryError: Failed query: CREATE TYPE "public"."priority" AS ENUM('low', 'medium', 'high', 'critical');
+params: 
+    at NeonHttpPreparedQuery.queryWithCache (/home/dev/Projects/kairos/node_modules/src/pg-core/session.ts:73:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async migrate (/home/dev/Projects/kairos/node_modules/src/neon-http/migrator.ts:45:5)
+    at async runMigrate (/home/dev/Projects/kairos/src/scripts/migrate.ts:19:5) {
+  query: `CREATE TYPE "public"."priority" AS ENUM('low', 'medium', 'high', 'critical');`,
+  params: [],
+  cause: NeonDbError: type "priority" already exists
+      at mr.execute (/home/dev/Projects/kairos/node_modules/@neondatabase/serverless/index.js:1300:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async NeonHttpPreparedQuery.queryWithCache (/home/dev/Projects/kairos/node_modules/src/pg-core/session.ts:71:12)
+      at async migrate (/home/dev/Projects/kairos/node_modules/src/neon-http/migrator.ts:45:5)
+      at async runMigrate (/home/dev/Projects/kairos/src/scripts/migrate.ts:19:5) {
+    severity: 'ERROR',
+    code: '42710',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'typecmds.c',
+    line: '1177',
+    routine: 'DefineEnum',
+    sourceError: undefined
+  }
+}

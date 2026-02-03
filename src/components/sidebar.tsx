@@ -4,7 +4,7 @@ import { UserButton } from "@clerk/nextjs";
 import Link from "next/link";
 import { useState } from "react";
 // 👇 Importamos TODOS los iconos para poder elegir dinámicamente
-import * as LucideIcons from "lucide-react"; 
+import * as LucideIcons from "lucide-react";
 import { ThemeToggle } from "@/src/components/theme-toggle";
 import { usePathname } from "next/navigation";
 import { cn } from "@/src/lib/utils";
@@ -16,12 +16,12 @@ type NavItem = {
   iconKey: string;
 };
 
-export function Sidebar({ 
-  children, 
-  dynamicNavItems 
-}: { 
-  children: React.ReactNode, 
-  dynamicNavItems: NavItem[] 
+export function Sidebar({
+  children,
+  dynamicNavItems
+}: {
+  children: React.ReactNode,
+  dynamicNavItems: NavItem[]
 }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
@@ -30,6 +30,7 @@ export function Sidebar({
   // Usamos iconos directos aquí porque son fijos
   const staticItems = [
     { name: "Dashboard", href: "/dashboard", iconKey: "LayoutDashboard" },
+    { name: "Trading", href: "/dashboard/trading", iconKey: "Activity" },
   ];
 
   const settingsItem = { name: "Configuración", href: "/settings", iconKey: "Settings" };
@@ -51,7 +52,7 @@ export function Sidebar({
 
   return (
     <div className="flex h-screen bg-gray-50 dark:bg-zinc-950 transition-colors duration-300">
-      
+
       {/* SIDEBAR DESKTOP */}
       <aside className="hidden md:flex flex-col border-r border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 w-20 hover:w-64 transition-all duration-300 ease-in-out group z-20 shadow-sm">
         <div className="h-16 flex items-center justify-center border-b border-gray-200 dark:border-zinc-800 overflow-hidden whitespace-nowrap">
@@ -67,19 +68,19 @@ export function Sidebar({
           {allItems.map((item) => {
             const isActive = pathname === item.href;
             return (
-              <Link 
+              <Link
                 key={item.href}
-                href={item.href} 
+                href={item.href}
                 className={cn(
                   "flex items-center px-3 py-3 rounded-xl transition-all duration-200 group-hover:px-4",
-                  isActive 
-                    ? "bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400" 
+                  isActive
+                    ? "bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400"
                     : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-zinc-800 hover:text-gray-900 dark:hover:text-gray-100"
                 )}
               >
                 {/* Renderizado Dinámico del Icono */}
                 {renderIcon(item.iconKey, "min-w-6 h-6")}
-                
+
                 <span className="ml-3 font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap delay-75">
                   {item.name}
                 </span>
@@ -89,15 +90,15 @@ export function Sidebar({
         </nav>
 
         {/* ... (Resto del footer del sidebar igual) ... */}
-         <div className="p-4 border-t border-gray-200 dark:border-zinc-800 flex flex-col gap-4 items-center group-hover:items-start transition-all">
-           <div className="flex items-center gap-3 overflow-hidden">
-              <div className="min-w-10 flex justify-center">
-                 <ThemeToggle /> 
-              </div>
-              <span className="text-sm text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100 whitespace-nowrap">
-                Cambiar tema
-              </span>
-           </div>
+        <div className="p-4 border-t border-gray-200 dark:border-zinc-800 flex flex-col gap-4 items-center group-hover:items-start transition-all">
+          <div className="flex items-center gap-3 overflow-hidden">
+            <div className="min-w-10 flex justify-center">
+              <ThemeToggle />
+            </div>
+            <span className="text-sm text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100 whitespace-nowrap">
+              Cambiar tema
+            </span>
+          </div>
         </div>
       </aside>
 
@@ -112,7 +113,7 @@ export function Sidebar({
       )}>
         <div className="h-16 flex items-center justify-between px-6 border-b border-gray-200 dark:border-zinc-800">
           <span className="font-bold text-xl text-gray-800 dark:text-gray-100 flex items-center gap-2">
-            <LucideIcons.Globe className="w-5 h-5 text-blue-600"/> SaaS App
+            <LucideIcons.Globe className="w-5 h-5 text-blue-600" /> SaaS App
           </span>
           <button onClick={() => setIsMobileMenuOpen(false)} className="text-gray-500 hover:text-gray-700 dark:text-gray-400">
             <LucideIcons.X className="w-6 h-6" />
@@ -121,14 +122,14 @@ export function Sidebar({
 
         <nav className="flex-1 p-4 space-y-2">
           {allItems.map((item) => (
-            <Link 
+            <Link
               key={item.href}
-              href={item.href} 
+              href={item.href}
               onClick={() => setIsMobileMenuOpen(false)}
               className={cn(
                 "flex items-center gap-3 px-4 py-3 rounded-lg transition-colors",
-                pathname === item.href 
-                  ? "bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400" 
+                pathname === item.href
+                  ? "bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400"
                   : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-zinc-800"
               )}
             >
@@ -156,9 +157,9 @@ export function Sidebar({
         </header>
 
         <div className="flex-1 overflow-auto p-4 md:p-8 scroll-smooth">
-           <div className="max-w-6xl mx-auto animate-in fade-in duration-500">
-             {children}
-           </div>
+          <div className="max-w-6xl mx-auto animate-in fade-in duration-500">
+            {children}
+          </div>
         </div>
       </main>
     </div>
