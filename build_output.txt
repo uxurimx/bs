@@ -1,0 +1,30 @@
+
+> BS@0.1.0 build
+> next build --webpack
+
+▲ Next.js 16.1.6 (webpack)
+- Environments: .env
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+ ✓ (pwa) Compiling for server...
+ ✓ (pwa) Compiling for server...
+ ✓ (pwa) Compiling for client (static)...
+ ○ (pwa) Service worker: /home/dev/Projects/kairos/public/sw.js
+ ○ (pwa)   URL: /sw.js
+ ○ (pwa)   Scope: /
+✓ Compiled successfully in 8.1s
+  Running TypeScript ...
+Failed to compile.
+
+./src/modules/trading/actions.ts:345:40
+Type error: Parameter 'p' implicitly has an 'any' type.
+
+[0m [90m 343 |[39m             [36mif[39m (client[33m.[39mid [33m===[39m [32m'bybit'[39m) extraParams[[32m'category'[39m] [33m=[39m marketType [33m===[39m [32m'future'[39m [33m?[39m [32m'linear'[39m [33m:[39m [32m'spot'[39m[33m;[39m
+ [90m 344 |[39m             [36mconst[39m positions [33m=[39m [36mawait[39m client[33m.[39mfetchPositions([symbol][33m,[39m extraParams)[33m;[39m
+[31m[1m>[22m[39m[90m 345 |[39m             [36mconst[39m pos [33m=[39m positions[33m.[39mfind(p [33m=>[39m p[33m.[39msymbol [33m===[39m symbol [33m&&[39m parseFloat(p[33m.[39minfo[33m.[39msize [33m||[39m p[33m.[39mcontracts [33m||[39m p[33m.[39mamount [33m||[39m [32m'0'[39m) [33m>[39m [35m0[39m)[33m;[39m
+ [90m     |[39m                                        [31m[1m^[22m[39m
+ [90m 346 |[39m             [36mif[39m (pos) {
+ [90m 347 |[39m                 positionSize [33m=[39m parseFloat(pos[33m.[39minfo[33m.[39msize [33m||[39m pos[33m.[39mcontracts [33m||[39m pos[33m.[39mamount)[33m;[39m
+ [90m 348 |[39m                 positionSide [33m=[39m pos[33m.[39mside [36mas[39m [32m'long'[39m [33m|[39m [32m'short'[39m[33m;[39m[0m
+Next.js build worker exited with code: 1 and signal: null

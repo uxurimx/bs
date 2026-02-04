@@ -13,6 +13,7 @@ import { cn } from "@/src/lib/utils";
 export function TradingDashboard({ accounts }: { accounts: TradingAccount[] }) {
     const [selectedAccount, setSelectedAccount] = useState<number | null>(accounts[0]?.id || null);
     const [marketType, setMarketType] = useState<'spot' | 'future'>('spot');
+    const [symbol, setSymbol] = useState("BTC/USDT");
 
     return (
         <div className="p-6 space-y-8">
@@ -73,7 +74,7 @@ export function TradingDashboard({ accounts }: { accounts: TradingAccount[] }) {
 
                     {/* Market Stats Injection */}
                     {selectedAccount && (
-                        <MarketStats accountId={selectedAccount} symbol="BTC/USDT" marketType={marketType} />
+                        <MarketStats accountId={selectedAccount} symbol={symbol} marketType={marketType} />
                     )}
                 </div>
 
@@ -82,8 +83,13 @@ export function TradingDashboard({ accounts }: { accounts: TradingAccount[] }) {
                     {selectedAccount ? (
                         <>
                             <div className="grid md:grid-cols-2 gap-6">
-                                <PortfolioWidget accountId={selectedAccount} marketType={marketType} />
-                                <TradeTerminal accountId={selectedAccount} marketType={marketType} />
+                                <PortfolioWidget accountId={selectedAccount} marketType={marketType} symbol={symbol} />
+                                <TradeTerminal
+                                    accountId={selectedAccount}
+                                    marketType={marketType}
+                                    symbol={symbol}
+                                    setSymbol={setSymbol}
+                                />
                             </div>
                             {/* Trade History Section */}
                             <TradeHistory accountId={selectedAccount} marketType={marketType} />

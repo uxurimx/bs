@@ -7,10 +7,19 @@ import { toast } from "sonner";
 import { ArrowUpRight, ArrowDownRight, Activity, Calculator, Wallet, RefreshCw, DollarSign, Repeat } from "lucide-react";
 import { cn } from "@/src/lib/utils";
 
-export function TradeTerminal({ accountId, marketType }: { accountId: number, marketType: 'spot' | 'future' }) {
+export function TradeTerminal({
+    accountId,
+    marketType,
+    symbol,
+    setSymbol
+}: {
+    accountId: number,
+    marketType: 'spot' | 'future',
+    symbol: string,
+    setSymbol: (s: string) => void
+}) {
     const [loading, setLoading] = useState(false);
     const [side, setSide] = useState<"buy" | "sell">("buy");
-    const [symbol, setSymbol] = useState("BTC/USDT");
     const [amount, setAmount] = useState("");
     const [type, setType] = useState<"market" | "limit">("market");
     const [price, setPrice] = useState("");
@@ -71,8 +80,10 @@ export function TradeTerminal({ accountId, marketType }: { accountId: number, ma
 
     if (inputUnit === 'quote') {
         // User entered USDT amount
+        // Apply a 2% buffer to ensure they have enough for fees (0.1% or 0.05%) and small mark-to-market diffs
+        const bufferedInput = rawInput * 0.98;
         notionalValue = rawInput;
-        quantityBase = executionPrice > 0 ? rawInput / executionPrice : 0;
+        quantityBase = executionPrice > 0 ? bufferedInput / executionPrice : 0;
     } else {
         // User entered BTC amount
         quantityBase = rawInput;
@@ -104,14 +115,14 @@ export function TradeTerminal({ accountId, marketType }: { accountId: number, ma
                 stopLoss: stopLoss ? Number(stopLoss) : undefined
             });
 
-            if (res.success) {
+            if (res && res.success) {
                 toast.success(res.message);
                 setAmount("");
                 setTakeProfit("");
                 setStopLoss("");
                 loadBalance();
             } else {
-                toast.error(res.error);
+                toast.error(res?.error || "Error al ejecutar la orden");
             }
         } catch (err: any) {
             toast.error("Error desconocido: " + err.message);
@@ -168,11 +179,11 @@ export function TradeTerminal({ accountId, marketType }: { accountId: number, ma
                         onChange={e => setSymbol(e.target.value)}
                         className="w-full mt-1 p-3 bg-gray-50 dark:bg-zinc-800 rounded-lg border dark:border-zinc-700 font-mono text-center font-bold uppercase transition-colors focus:ring-2 ring-indigo-500 outline-none"
                     >
-                        <option value="BTC/USDT">BTC / USDT</option>
-                        <option value="ETH/USDT">ETH / USDT</option>
-                        <option value="XRP/USDT">XRP / USDT</option>
-                        <option value="SOL/USDT">SOL / USDT</option>
-                        <option value="XLM/USDT">XLM / USDT</option>
+                        <option value="BTC/USDT">BTC/USDT</option>
+                        <option value="ETH/USDT">ETH/USDT</option>
+                        <option value="XRP/USDT">XRP/USDT</option>
+                        <option value="SOL/USDT">SOL/USDT</option>
+                        <option value="XLM/USDT">XLM/USDT</option>
                     </select>
                 </div>
 
