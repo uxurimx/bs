@@ -237,20 +237,20 @@ export function TradeTerminal({
                         </span>
                     </div>
 
-                    <div className="relative flex">
+                    <div className="relative flex border dark:border-zinc-700 rounded-lg overflow-hidden bg-gray-50 dark:bg-zinc-800 focus-within:ring-2 ring-indigo-500 transition-all">
                         <input
                             type="number"
                             value={amount}
                             onChange={e => setAmount(e.target.value)}
-                            className="flex-1 p-3 bg-gray-50 dark:bg-zinc-800 rounded-l-lg border-y border-l dark:border-zinc-700 font-mono font-bold text-lg outline-none"
+                            className="flex-1 p-3 bg-transparent font-mono font-bold text-lg outline-none"
                             placeholder="0.00"
                         />
                         <button
                             onClick={() => setInputUnit(prev => prev === 'base' ? 'quote' : 'base')}
-                            className="bg-gray-100 dark:bg-zinc-700 border-y border-r dark:border-zinc-700 px-3 rounded-r-lg flex items-center gap-1 hover:bg-gray-200 dark:hover:bg-zinc-600 transition-colors"
+                            className="bg-gray-100 dark:bg-zinc-700 px-3 flex items-center gap-1 hover:bg-gray-200 dark:hover:bg-zinc-600 transition-colors border-l dark:border-zinc-700"
                             title="Cambiar unidad (BTC vs USDT)"
                         >
-                            <span className="text-xs font-bold text-gray-600 dark:text-gray-300 w-8 text-center">
+                            <span className="text-[10px] font-black text-gray-400 dark:text-gray-400 w-8 text-center uppercase">
                                 {inputUnit === 'base' ? tokenSymbol : quoteSymbol}
                             </span>
                             <Repeat className="w-3 h-3 text-gray-400" />

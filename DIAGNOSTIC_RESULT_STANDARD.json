@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-02-04T01:37:29.048Z",
+  "results": [
+    {
+      "step": "ccxt.fetchOpenOrders",
+      "success": true,
+      "count": 2
+    },
+    {
+      "step": "ccxt.fetchPositions",
+      "success": true,
+      "count": 1
+    },
+    {
+      "step": "ccxt.fetchMyTrades",
+      "success": true,
+      "count": 50
+    }
+  ]
+}

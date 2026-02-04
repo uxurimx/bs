@@ -200,7 +200,7 @@ export function PortfolioWidget({
                         </div>
 
                         {/* AI CARD */}
-                        {restAnalysis ? (
+                        {restAnalysis && restAnalysis.ai ? (
                             <div className="animate-in fade-in slide-in-from-bottom-2 space-y-4 font-sans">
                                 {/* Score Indicator */}
                                 <div className="p-4 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl text-white shadow-lg relative overflow-hidden">

@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-02-04T01:36:33.263Z",
+  "results": [
+    {
+      "step": "Account Info",
+      "success": false,
+      "error": "exchange.v5PrivateGetAccountInfo is not a function"
+    },
+    {
+      "step": "Orders Linear",
+      "success": false,
+      "error": "exchange.v5PrivateGetOrderRealtime is not a function"
+    },
+    {
+      "step": "Positions Linear",
+      "success": false,
+      "error": "exchange.v5PrivateGetPositionList is not a function"
+    }
+  ]
+}
