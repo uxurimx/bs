@@ -1,0 +1,13 @@
+{
+  "name": "kairos",
+  "displayName": "Kairos",
+  "description": "Template base reutilizable para crear SaaS con Next.js, Clerk, Neon y Drizzle",
+  "status": "prod",
+  "priority": 4,
+  "category": "template",
+  "tags": ["next.js", "clerk", "drizzle", "neon", "upstash", "pwa"],
+  "version": "1.0.0",
+  "revenue": false,
+  "url": "",
+  "nextMilestone": "Mantener stack actualizado con uxuri/yumm"
+}

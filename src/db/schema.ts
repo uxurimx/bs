@@ -17,9 +17,9 @@ export const tenants = pgTable('tenants', {
       ai_menu: boolean;
     };
     theme: string;
-  }>().default({ 
-    modules: { billing: false, reservations: false, ai_menu: false }, 
-    theme: 'system' 
+  }>().default({
+    modules: { billing: false, reservations: false, ai_menu: false },
+    theme: 'system'
   }),
   createdAt: timestamp('created_at').defaultNow(),
 });
@@ -28,7 +28,7 @@ export const pushSubscriptions = pgTable('push_subscriptions', {
   id: serial('id').primaryKey(),
   userId: text('user_id').notNull(), // Vinculado a Clerk
   // Guardamos todo el objeto de suscripción como JSON para flexibilidad
-  subscription: text('subscription_json').notNull(), 
+  subscription: text('subscription_json').notNull(),
   createdAt: timestamp('created_at').defaultNow(),
 })
 
@@ -41,9 +41,9 @@ export const userSettings = pgTable('user_settings', {
       ai_menu: boolean;
     };
     theme: string;
-  }>().default({ 
-    modules: { billing: false, reservations: false, ai_menu: false }, 
-    theme: 'system' 
+  }>().default({
+    modules: { billing: false, reservations: false, ai_menu: false },
+    theme: 'system'
   }),
   createdAt: timestamp('created_at').defaultNow(),
 });
@@ -81,13 +81,13 @@ export const priorityEnum = pgEnum('priority', ['low', 'medium', 'high', 'critic
 export const projects = pgTable('projects', {
   id: serial('id').primaryKey(),
   userId: text('user_id').notNull(), // Vinculado a Clerk
-  
+
   name: text('name').notNull(),
   description: text('description'), // El "Por qué"
-  
+
   status: statusEnum('status').default('planning'),
   priority: priorityEnum('priority').default('medium'),
-  
+
   startDate: timestamp('start_date'),
   dueDate: timestamp('due_date'), // Deadline final
   completedAt: timestamp('completed_at'),
@@ -95,9 +95,9 @@ export const projects = pgTable('projects', {
   // Metadatos flexibles: Aquí guardas la "Identidad" ("Programador", "Padre")
   metadata: json('metadata').$type<{
     icon?: string;
-    color?: string; 
-    identity?: string; 
-    version?: string; 
+    color?: string;
+    identity?: string;
+    version?: string;
   }>(),
 
   createdAt: timestamp('created_at').defaultNow(),
@@ -108,13 +108,13 @@ export const projects = pgTable('projects', {
 export const goals = pgTable('goals', {
   id: serial('id').primaryKey(),
   projectId: integer('project_id').references(() => projects.id, { onDelete: 'cascade' }),
-  
-  title: text('title').notNull(), 
+
+  title: text('title').notNull(),
   type: text('type').default('milestone'), // 'milestone' o 'numeric'
-  
+
   // Para barras de progreso (Ej: Leer 10 libros)
-  targetValue: integer('target_value'), 
-  currentValue: integer('current_value').default(0), 
+  targetValue: integer('target_value'),
+  currentValue: integer('current_value').default(0),
   unit: text('unit'), // "%", "USD", "kg"
 
   deadline: timestamp('deadline'),
@@ -125,13 +125,13 @@ export const goals = pgTable('goals', {
 export const tasks = pgTable('tasks', {
   id: serial('id').primaryKey(),
   projectId: integer('project_id').references(() => projects.id, { onDelete: 'cascade' }),
-  
+
   title: text('title').notNull(),
   isDone: boolean('is_done').default(false),
-  
+
   priority: priorityEnum('priority').default('medium'),
   dueDate: timestamp('due_date'),
-  
+
   reminderAt: timestamp('reminder_at'), // Para WebPush
 
   createdAt: timestamp('created_at').defaultNow(),
@@ -141,11 +141,11 @@ export const tasks = pgTable('tasks', {
 export const notes = pgTable('notes', {
   id: serial('id').primaryKey(),
   projectId: integer('project_id').references(() => projects.id, { onDelete: 'cascade' }),
-  
+
   title: text('title'),
   content: text('content'), // Markdown
-  tags: json('tags').$type<string[]>(), 
-  
+  tags: json('tags').$type<string[]>(),
+
   createdAt: timestamp('created_at').defaultNow(),
 });
 
@@ -176,3 +176,9 @@ export const notesRelations = relations(notes, ({ one }) => ({
     references: [projects.id],
   }),
 }));
+
+// ==========================================
+// 🏪 POS SYSTEM - EXPORT ALL TABLES
+// ==========================================
+
+export * from './schema-pos';
